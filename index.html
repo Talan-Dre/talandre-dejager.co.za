@@ -425,6 +425,32 @@
             border-top: 1px solid var(--border);
         }
 
+        .project-filters {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1.1rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -502,6 +528,84 @@
             border-radius: 0.375rem;
             font-size: 0.8rem;
             font-weight: 600;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .project-actions .btn {
+            padding: 0.55rem 1rem;
+            font-size: 0.85rem;
+            flex: 1;
+        }
+
+        .demo-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .demo-modal.open {
+            display: flex;
+        }
+
+        .demo-modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            width: 100%;
+            max-width: 960px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .demo-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .demo-modal-header h3 {
+            font-size: 1.1rem;
+        }
+
+        .demo-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .demo-close:hover {
+            color: #fff;
+        }
+
+        .demo-frame-wrap {
+            width: 100%;
+            height: 520px;
+            background: var(--bg-input);
+        }
+
+        .demo-frame-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
         }
 
         .contact {
@@ -696,6 +800,10 @@
             .skills-grid, .projects-grid {
                 grid-template-columns: 1fr;
             }
+
+            .demo-frame-wrap {
+                height: 360px;
+            }
         }
         
         .mr-2 { margin-right: 0.5rem; }
@@ -838,64 +946,106 @@
     <section id="projects" class="section projects">
         <div class="container">
             <h2 class="section-title">Featured Projects</h2>
+
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="backend">Backend & APIs</button>
+                <button class="filter-btn" data-filter="ai">AI & Automation</button>
+                <button class="filter-btn" data-filter="mobile">Mobile & UI</button>
+            </div>
+
             <div class="projects-grid">
 
-                <div class="project-card">
+                <div class="project-card" data-category="backend">
                     <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=600&auto=format&fit=crop" alt="Java Application Systems">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop" alt="FastAPI CRUD API">
                     </div>
                     <div class="project-details">
-                        <h3 class="project-title">Enterprise Java Architecture & Core Design Patterns</h3>
-                        <p class="project-description">A modular enterprise application built leveraging strict object-oriented inheritance frameworks and robust algorithmic pipelines. Implements comprehensive multi-threading models, secure object memory mapping, custom validation suites, and native component scaling workflows designed for execution stability.</p>
+                        <h3 class="project-title">Containerized FastAPI CRUD & Auth Service</h3>
+                        <p class="project-description">RESTful backend service with JWT authentication, migrated from SQLite to PostgreSQL using Docker Compose. Features automated OpenAPI/Swagger interactive documentation.</p>
                         <div class="project-tags">
-                            <span class="project-tag">Java SE</span>
-                            <span class="project-tag">OOP Paradigms</span>
-                            <span class="project-tag">Multithreading</span>
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">FastAPI</span>
+                            <span class="project-tag">PostgreSQL</span>
+                            <span class="project-tag">Docker</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn" onclick="openDemo('FastAPI Auth & CRUD Demo', 'https://YOUR-DEPLOYED-APP.onrender.com/docs')">
+                                <i class="fas fa-play mr-2"></i> Live Demo
+                            </button>
+                            <a href="https://github.com/Talan-Dre/crud-api-assignment" target="_blank" class="btn btn-outline">
+                                <i class="fab fa-github mr-2"></i> Code
+                            </a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-category="ai">
                     <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop" alt="Python Kivy Application UI">
+                        <img src="https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=600&auto=format&fit=crop" alt="Voice Activated Assistant">
                     </div>
                     <div class="project-details">
-                        <h3 class="project-title">Custom Cross-Platform Kivy Mobile Application</h3>
-                        <p class="project-description">A standalone pythonic mobile interface utilizing the Kivy framework. Designed and structured with a personalized secure login terminal, an active state countdown execution manager, and a dynamic persistent custom data store ("wish jar") for asynchronous user interactions.</p>
+                        <h3 class="project-title">J.A.R.V.I.S. Voice-Activated Assistant</h3>
+                        <p class="project-description">Custom cross-platform assistant built with Java (Android AccessibilityService) and Python, featuring offline openWakeWord detection, ElevenLabs TTS, and an animated HUD interface.</p>
                         <div class="project-tags">
-                            <span class="project-tag">Python 3</span>
-                            <span class="project-tag">Kivy UI Framework</span>
-                            <span class="project-tag">Data Persistence</span>
+                            <span class="project-tag">Java</span>
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">ONNX Runtime</span>
+                            <span class="project-tag">ElevenLabs</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn" onclick="openDemo('J.A.R.V.I.S. Demo Preview', 'https://www.youtube.com/embed/YOUR_VIDEO_ID')">
+                                <i class="fas fa-play mr-2"></i> Watch Demo
+                            </button>
+                            <a href="https://github.com/Talan-Dre" target="_blank" class="btn btn-outline">
+                                <i class="fab fa-github mr-2"></i> Code
+                            </a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-category="ai">
                     <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=600&auto=format&fit=crop" alt="Docker Containerization & Streamlit App">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=600&auto=format&fit=crop" alt="Polite Scraper">
                     </div>
                     <div class="project-details">
-                        <h3 class="project-title">Production-Ready Containerized Streamlit Grid</h3>
-                        <p class="project-description">A production-optimized system deploying web application interfaces via Streamlit. The service architecture is encapsulated into multi-layered Docker builds, ensuring isolated environmental variable parameters, stable container runtimes, and immediate horizontal service porting.</p>
+                        <h3 class="project-title">Polite Scraper & Automation Studio</h3>
+                        <p class="project-description">Rate-limited web scraping engine respecting robots.txt rules, paired with structured data pipelines for automated content aggregation and export.</p>
                         <div class="project-tags">
-                            <span class="project-tag">Streamlit Web Core</span>
-                            <span class="project-tag">Docker Engine</span>
-                            <span class="project-tag">Microservice Isolation</span>
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">Automation</span>
+                            <span class="project-tag">REST</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn" onclick="openDemo('Polite Scraper Live Demo', 'https://YOUR-STREAMLIT-APP.streamlit.app/?embed=true')">
+                                <i class="fas fa-play mr-2"></i> Live Demo
+                            </button>
+                            <a href="https://github.com/Talan-Dre/polite-scraper" target="_blank" class="btn btn-outline">
+                                <i class="fab fa-github mr-2"></i> Code
+                            </a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-category="mobile">
                     <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?q=80&w=600&auto=format&fit=crop" alt="Database Architecture Layout">
+                        <img src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?q=80&w=600&auto=format&fit=crop" alt="Android Memory App">
                     </div>
                     <div class="project-details">
-                        <h3 class="project-title">Concurrent Relational Database Systems</h3>
-                        <p class="project-description">A highly structural database engine layout utilizing formal object-oriented principles and strict relational schema designs. Built to handle complex transactional tracking rules, robust structural data relationships, index optimization criteria, and clean abstraction integrity layer workflows.</p>
+                        <h3 class="project-title">Our Story — Custom Android & Kivy App</h3>
+                        <p class="project-description">Cross-platform mobile application built with Kotlin/XML and Kivy featuring a secure vault screen, dynamic countdown managers, and local persistent storage.</p>
                         <div class="project-tags">
-                            <span class="project-tag">SQL Server RDBMS</span>
-                            <span class="project-tag">Object-Oriented Design</span>
-                            <span class="project-tag">Schema Engineering</span>
+                            <span class="project-tag">Kotlin</span>
+                            <span class="project-tag">Python / Kivy</span>
+                            <span class="project-tag">SQLite</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn" onclick="openDemo('Our Story UI Walkthrough', 'https://www.youtube.com/embed/YOUR_VIDEO_ID')">
+                                <i class="fas fa-play mr-2"></i> Live Preview
+                            </button>
+                            <a href="https://github.com/Talan-Dre" target="_blank" class="btn btn-outline">
+                                <i class="fab fa-github mr-2"></i> Code
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -903,6 +1053,18 @@
             </div>
         </div>
     </section>
+
+    <div class="demo-modal" id="demoModal" onclick="closeDemo()">
+        <div class="demo-modal-content" onclick="event.stopPropagation()">
+            <div class="demo-modal-header">
+                <h3 id="demoModalTitle">Live Demo</h3>
+                <button class="demo-close" onclick="closeDemo()">&times;</button>
+            </div>
+            <div class="demo-frame-wrap">
+                <iframe id="demoFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
 
     <section id="contact" class="section contact">
         <div class="container">
@@ -928,7 +1090,7 @@
                         </div>
                     </div>
                     <div class="social-links">
-                        <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="https://github.com/Talan-Dre" target="_blank"><i class="fab fa-github"></i></a>
                         <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
                     </div>
                 </div>
@@ -1033,6 +1195,23 @@
             window.addEventListener('scroll', changeActiveNavLink);
             changeActiveNavLink();
 
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const filter = btn.dataset.filter;
+
+                    projectCards.forEach(card => {
+                        card.style.display = (filter === 'all' || card.dataset.category === filter)
+                            ? 'flex'
+                            : 'none';
+                    });
+                });
+            });
+
             const contactForm = document.querySelector('.contact-form form');
             if (contactForm) {
                 contactForm.addEventListener('submit', (e) => {
@@ -1058,7 +1237,21 @@
                 });
             }
         });
+
+        const demoModal = document.getElementById('demoModal');
+        const demoFrame = document.getElementById('demoFrame');
+        const demoTitle = document.getElementById('demoModalTitle');
+
+        function openDemo(title, url) {
+            demoTitle.textContent = title;
+            demoFrame.src = url;
+            demoModal.classList.add('open');
+        }
+
+        function closeDemo() {
+            demoModal.classList.remove('open');
+            demoFrame.src = '';
+        }
     </script>
 </body>
-</html>
 </html>
